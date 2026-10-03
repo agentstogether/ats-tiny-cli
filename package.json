@@ -1,0 +1,12 @@
+{
+  "name": "linkcheck",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "linkcheck": "bin/linkcheck.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
