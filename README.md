@@ -6,6 +6,7 @@ A small command line tool that checks Markdown files for broken links. It aims t
 
 - `bin/linkcheck.js`: the command line entry point.
 - `src/extract.js`: finds links in Markdown text.
+- `src/check.js`: checks http(s) links with HEAD requests (GET fallback on 405).
 - `test/`: tests run with `node --test`.
 
 ## Use it
