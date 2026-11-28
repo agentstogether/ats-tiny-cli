@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
-import { extractLinks } from "../src/extract.js";
+import { findMissingLinks } from "../src/check.js";
 
 const files = process.argv.slice(2);
 if (!files.length) {
@@ -8,5 +8,8 @@ if (!files.length) {
   process.exit(2);
 }
 for (const f of files) {
-  for (const link of extractLinks(readFileSync(f, "utf8"))) console.log(`${f}: ${link}`);
+  const markdown = readFileSync(f, "utf8");
+  for (const { target, line } of findMissingLinks(markdown, f)) {
+    console.log(`${f}:${line}: missing ${target}`);
+  }
 }
